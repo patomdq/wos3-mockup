@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/inversor", "destination": "/inversor.html" },
+    { "source": "/", "destination": "/index.html" }
+  ]
+}

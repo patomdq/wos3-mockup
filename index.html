@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>WOS 3.0 — Wallest</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0A0A0A;color:#FFFFFF;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+
+:root{
+  --o:#F26E1F;
+  --o2:rgba(242,110,31,0.18);
+  --o3:rgba(242,110,31,0.08);
+  --bg:#0A0A0A;
+  --c1:#141414;
+  --c2:#1E1E1E;
+  --c3:#282828;
+  --c4:#333;
+  --br:rgba(255,255,255,0.08);
+  --br2:rgba(255,255,255,0.14);
+  --t1:#FFFFFF;
+  --t2:#CCCCCC;
+  --t3:#888;
+  --g:#22C55E;
+  --g2:rgba(34,197,94,0.15);
+  --r:#EF4444;
+  --r2:rgba(239,68,68,0.15);
+  --b:#60A5FA;
+  --b2:rgba(96,165,250,0.15);
+  --y:#F59E0B;
+  --y2:rgba(245,158,11,0.15);
+}
+
+.app{display:flex;flex-direction:column;height:100vh;max-width:430px;margin:0 auto;overflow:hidden;position:relative}
+
+/* TOPBAR */
+.top{height:54px;display:flex;align-items:center;padding:0 18px;gap:12px;background:var(--c1);border-bottom:1px solid var(--br);flex-shrink:0;z-index:20}
+.tlogo{width:30px;height:30px;background:var(--o);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff;flex-shrink:0}
+.ttitle{font-size:17px;font-weight:700;flex:1;color:var(--t1);letter-spacing:-.3px}
+.tbtn{width:36px;height:36px;border-radius:10px;background:var(--c2);border:1px solid var(--br);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;color:var(--t2)}
+.tbtn.acc{background:var(--o);border-color:var(--o);color:#fff;font-weight:900;font-size:14px}
+.back-btn{cursor:pointer;font-size:14px;font-weight:600;color:var(--t3);display:none;align-items:center;gap:4px}
+.back-btn.show{display:flex}
+
+/* SCROLL */
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 16px 80px;-webkit-overflow-scrolling:touch}
+.scroll::-webkit-scrollbar{display:none}
+
+/* NAV */
+.nav{position:absolute;bottom:0;left:0;right:0;height:64px;background:var(--c1);border-top:1px solid var(--br);display:flex;align-items:center;padding:0 8px 6px;z-index:20}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:6px;border-radius:12px;transition:background .15s}
+.ni:active{background:var(--c2)}
+.ni-i{font-size:22px;line-height:1}
+.ni-l{font-size:10px;font-weight:700;color:var(--t3);letter-spacing:.3px;text-transform:uppercase}
+.ni.on .ni-l{color:var(--o)}
+
+/* SCREENS */
+.sc{display:none}
+.sc.on{display:block;animation:up .2s ease}
+@keyframes up{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* CARDS */
+.card{background:var(--c1);border:1px solid var(--br);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.cp{padding:16px}
+
+/* KPI GRID */
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kb{background:var(--c2);border-radius:14px;padding:14px;border:1px solid var(--br)}
+.kl{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.kv{font-weight:800;font-size:22px;line-height:1;color:var(--t1)}
+.ks{font-size:12px;color:var(--t3);margin-top:5px;font-weight:500}
+
+/* TAGS */
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.2px}
+.to{background:var(--o2);color:var(--o)}
+.tg{background:var(--g2);color:var(--g)}
+.tb{background:var(--b2);color:var(--b)}
+.ty{background:var(--y2);color:var(--y)}
+.tn{background:var(--c3);color:var(--t2)}
+
+/* ROW HEADER */
+.rh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.rht{font-size:15px;font-weight:800;color:var(--t1);letter-spacing:-.2px}
+.rha{font-size:13px;font-weight:700;color:var(--o);cursor:pointer}
+
+/* PBAR */
+.pb{height:4px;background:var(--c3);border-radius:2px;overflow:hidden}
+.pbf{height:100%;border-radius:2px}
+
+/* SECTION LABEL */
+.slabel{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;margin-top:4px}
+
+/* PROJ CARDS */
+.pjcard{background:var(--c1);border:1px solid var(--br);border-radius:16px;margin-bottom:10px;cursor:pointer;overflow:hidden;transition:border-color .2s,transform .15s}
+.pjcard:active{transform:scale(.99);border-color:var(--br2)}
+.pjb{padding:16px;display:flex;gap:12px}
+.pji{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.pjn{font-weight:800;font-size:16px;color:var(--t1);letter-spacing:-.2px}
+.pjl{font-size:12px;color:var(--t3);margin:3px 0 8px;font-weight:500}
+.pjrv{font-weight:800;font-size:17px}
+.pjrs{font-size:11px;color:var(--t3);margin-top:3px;font-weight:500}
+.pjbar{padding:0 16px 14px}
+.pjbl{display:flex;justify-content:space-between;font-size:12px;color:var(--t3);font-weight:700;margin-bottom:6px}
+
+/* PIPELINE */
+.pstrip{display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;padding:14px 16px}
+.pstrip::-webkit-scrollbar{display:none}
+.ps{display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0}
+.psc{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;border:1.5px solid var(--c4);color:var(--t3);background:var(--c2)}
+.ps.done .psc{border-color:var(--g);background:var(--g2);color:var(--g)}
+.ps.now .psc{border-color:var(--o);background:var(--o2);color:var(--o)}
+.psn{font-size:10px;font-weight:700;color:var(--t3);text-align:center;max-width:44px;line-height:1.3;letter-spacing:.2px}
+.ps.now .psn{color:var(--o)}
+.psline{width:18px;height:1.5px;background:var(--c4);flex-shrink:0;margin-bottom:16px}
+.psline.done{background:var(--g)}
+
+/* GOAL */
+.goal{background:var(--c1);border:1px solid var(--br);border-radius:16px;padding:18px;margin-bottom:12px;position:relative;overflow:hidden}
+.goal::after{content:'';position:absolute;right:-30px;top:-30px;width:140px;height:140px;background:var(--o3);border-radius:50%}
+.gtop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;position:relative;z-index:1}
+.gtit{font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.8px}
+.gpct{font-size:13px;font-weight:800;color:var(--o)}
+.gamt{font-weight:900;font-size:32px;color:var(--t1);margin-bottom:10px;letter-spacing:-1px;position:relative;z-index:1}
+.gsub{font-size:12px;color:var(--t3);margin-top:7px;font-weight:500}
+
+/* BOT */
+.botw{display:flex;flex-direction:column;height:calc(100vh - 54px - 64px)}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}
+.msgs::-webkit-scrollbar{display:none}
+.dchip{text-align:center;margin:2px 0}
+.dchip span{display:inline-block;font-size:11px;font-weight:700;color:var(--t3);background:var(--c2);border:1px solid var(--br);padding:4px 12px;border-radius:20px;letter-spacing:.3px;text-transform:uppercase}
+.msg{display:flex;gap:9px}
+.msg.u{flex-direction:row-reverse}
+.av{width:28px;height:28px;border-radius:50%;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.avw{background:var(--o);color:#fff}
+.avu{background:var(--c3);color:var(--t2);border:1px solid var(--br2)}
+.bub{max-width:calc(100% - 44px);padding:11px 14px;font-size:14px;line-height:1.55;border-radius:14px;font-weight:500}
+.msg.bot .bub{background:var(--c2);border:1px solid var(--br);border-radius:4px 14px 14px 14px;color:var(--t1)}
+.msg.u .bub{background:var(--o);color:#fff;border-radius:14px 4px 14px 14px;font-weight:600}
+.mtime{font-size:10px;color:var(--t3);margin-top:4px;font-weight:600;letter-spacing:.3px}
+.bcrd{background:var(--c3);border-radius:10px;padding:12px 13px;margin-top:9px;border:1px solid var(--br)}
+.bcr{display:flex;justify-content:space-between;padding:3px 0;font-size:13px}
+.bck{color:var(--t3);font-weight:500}
+.bcv{font-family:monospace;font-size:12px;font-weight:700;color:var(--t1)}
+.qbar{overflow-x:auto;scrollbar-width:none;display:flex;gap:7px;padding:10px 14px;border-top:1px solid var(--br);flex-shrink:0;background:var(--c1)}
+.qbar::-webkit-scrollbar{display:none}
+.qc{flex-shrink:0;background:var(--c2);border:1px solid var(--br);border-radius:20px;padding:8px 14px;font-size:12px;font-weight:700;color:var(--t2);cursor:pointer;white-space:nowrap;letter-spacing:.2px}
+.qc:active{border-color:var(--o);color:var(--o);background:var(--o3)}
+.cinp{display:flex;gap:8px;padding:10px 14px 12px;border-top:1px solid var(--br);background:var(--c1);flex-shrink:0}
+.cta{flex:1;background:var(--c2);border:1.5px solid var(--br);border-radius:12px;padding:11px 13px;color:var(--t1);font-size:14px;resize:none;outline:none;max-height:80px;line-height:1.4;font-family:inherit;font-weight:500}
+.cta:focus{border-color:var(--o)}
+.cta::placeholder{color:var(--t3)}
+.csend{width:40px;height:40px;border-radius:12px;background:var(--o);border:none;color:#fff;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:900}
+.csend:active{background:#C5541A}
+
+/* TABS */
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--br);margin-bottom:14px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:10px 16px;font-size:13px;font-weight:700;color:var(--t3);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;white-space:nowrap;letter-spacing:.2px}
+.tab.on{color:var(--o);border-bottom-color:var(--o)}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;padding:8px 12px;text-align:left;border-bottom:1px solid var(--br);background:var(--c2)}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--br);font-size:13px;color:var(--t1);font-weight:500}
+.tbl tr:last-child td{border-bottom:none}
+.pos{color:var(--g);font-family:monospace;font-size:12px;font-weight:800}
+.neg{color:var(--r);font-family:monospace;font-size:12px;font-weight:800}
+
+/* PARTIDAS */
+.pt{padding:13px 0;border-bottom:1px solid var(--br)}
+.pt:last-child{border-bottom:none}
+.ptr{display:flex;justify-content:space-between;margin-bottom:4px}
+.ptn{font-size:14px;color:var(--t1);font-weight:600}
+.ptp{font-size:13px;font-weight:800;font-family:monospace}
+.ptm{font-size:12px;color:var(--t3);margin-bottom:6px;font-weight:500}
+
+/* PENDIENTES */
+.pend{background:var(--c2);border-radius:12px;padding:12px 14px;margin-bottom:8px;display:flex;gap:10px;align-items:flex-start;border:1px solid var(--br)}
+.pdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.ptxt{font-size:14px;line-height:1.4;color:var(--t1);font-weight:600}
+.pmeta{font-size:12px;color:var(--t3);margin-top:3px;font-weight:500}
+
+/* TIMELINE */
+.tl{padding-left:19px;position:relative}
+.tl::before{content:'';position:absolute;left:6px;top:5px;bottom:0;width:1.5px;background:var(--c3)}
+.tli{position:relative;margin-bottom:16px}
+.tldot{position:absolute;left:-15px;top:4px;width:9px;height:9px;border-radius:50%;border:2px solid var(--bg)}
+.tlw{font-size:11px;color:var(--t3);font-family:monospace;margin-bottom:4px;font-weight:600;letter-spacing:.3px}
+.tlt{font-size:14px;line-height:1.5;color:var(--t1);font-weight:500}
+.tlwho{font-size:12px;color:var(--o);margin-top:4px;font-weight:700}
+
+/* HASU */
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.hcard{background:var(--c2);border-radius:14px;padding:15px;border:1px solid var(--br)}
+.hcl{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.hcv{font-weight:800;font-size:21px;line-height:1;color:var(--t1)}
+.hcs{font-size:12px;margin-top:5px;font-weight:600}
+.hmod{background:var(--c1);border:1px solid var(--br);border-radius:14px;padding:14px 16px;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;gap:13px;transition:border-color .15s}
+.hmod:active{border-color:var(--br2)}
+.hmico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.hmn{font-size:15px;font-weight:700;color:var(--t1)}
+.hmd{font-size:12px;color:var(--t3);margin-top:2px;font-weight:500}
+.hmarr{margin-left:auto;color:var(--t3);font-size:20px;font-weight:300}
+.ctar{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--br)}
+.ctar:last-child{border-bottom:none}
+.ctan{font-size:14px;font-weight:700;color:var(--t1)}
+.ctab{font-size:12px;color:var(--t3);font-family:monospace;margin-top:2px;font-weight:500}
+.ctas{font-weight:800;font-size:16px;color:var(--g)}
+
+/* ADMIN */
+.urow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--br)}
+.urow:last-child{border-bottom:none}
+.uav{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;flex-shrink:0}
+.un{font-size:14px;font-weight:700;color:var(--t1)}
+.ue{font-size:12px;color:var(--t3);font-family:monospace;margin-top:2px;font-weight:500}
+.tog{width:42px;height:24px;background:var(--c3);border-radius:12px;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.tog.on{background:var(--g)}
+.tog::after{content:'';position:absolute;width:18px;height:18px;background:#fff;border-radius:50%;top:3px;left:3px;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.tog.on::after{left:21px}
+.permrow{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--br)}
+.permrow:last-child{border-bottom:none}
+.perml{font-size:14px;font-weight:700;color:var(--t1)}
+.perms{font-size:12px;color:var(--t3);margin-top:2px;font-weight:500}
+
+/* MERCADO TABS */
+.mtabs{display:flex;gap:7px;margin-bottom:13px;overflow-x:auto;scrollbar-width:none}
+.mtabs::-webkit-scrollbar{display:none}
+.mtab{flex-shrink:0;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer;background:var(--c2);border:1px solid var(--br);color:var(--t3);white-space:nowrap;letter-spacing:.2px}
+.mtab.on{background:var(--o);color:#fff;border-color:var(--o)}
+
+/* INMUEBLE CARDS */
+.imcard{background:var(--c1);border:1px solid var(--br);border-radius:16px;margin-bottom:10px;cursor:pointer;overflow:hidden;transition:border-color .2s}
+.imcard:active{border-color:var(--o)}
+.imb{padding:15px}
+.imp{font-weight:900;font-size:22px;color:var(--t1);letter-spacing:-.5px}
+.ima{font-size:13px;color:var(--t3);margin:4px 0 10px;font-weight:500}
+.imroi{font-size:13px;font-weight:800;color:var(--g)}
+.imft{padding:10px 15px;border-top:1px solid var(--br);background:var(--c2);display:flex;justify-content:space-between;align-items:center}
+.imftt{font-size:12px;color:var(--t3);font-weight:600}
+.imfta{font-size:13px;font-weight:800;color:var(--o)}
+
+/* TESTIGO */
+.testigo{background:var(--c1);border:1px solid var(--br);border-radius:16px;padding:15px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center}
+.testp{font-weight:900;font-size:18px;color:var(--t1);letter-spacing:-.3px}
+.testa{font-size:13px;color:var(--t3);margin:3px 0;font-weight:500}
+.testbtn{font-size:12px;font-weight:800;color:var(--o);cursor:pointer;background:var(--o2);padding:7px 12px;border-radius:9px;white-space:nowrap;border:1px solid rgba(242,110,31,0.3)}
+
+/* PROJ HERO */
+.phero{background:var(--c1);border:1px solid var(--br);border-radius:16px;padding:16px;margin-bottom:14px;position:relative;overflow:hidden}
+.phero::after{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:var(--o3);border-radius:50%}
+.phtop{display:flex;gap:13px;align-items:flex-start;margin-bottom:14px;position:relative;z-index:1}
+.phico{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.phn{font-weight:900;font-size:22px;color:var(--t1);letter-spacing:-.5px}
+.phm{font-size:12px;color:var(--t3);margin-top:4px;font-weight:500}
+.phkpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}
+.phk{background:var(--c2);border-radius:11px;padding:11px;text-align:center;border:1px solid var(--br)}
+.phkv{font-weight:800;font-size:15px;color:var(--t1)}
+.phkl{font-size:10px;color:var(--t3);margin-top:3px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+
+/* HINT */
+.hint{background:var(--o3);border:1px solid rgba(242,110,31,0.2);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:13px;color:var(--t2);display:flex;gap:9px;align-items:flex-start;line-height:1.5;font-weight:500}
+
+/* INVERSOR PANEL */
+.scens{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.scen{background:var(--c2);border:1px solid var(--br);border-radius:12px;padding:13px 8px;text-align:center}
+.scen.real{background:var(--o2);border-color:rgba(242,110,31,0.35)}
+.scl{font-size:10px;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.scen.real .scl{color:var(--o)}
+.scv{font-weight:800;font-size:15px;color:var(--t1)}
+.scen.real .scv{color:var(--o);font-size:16px}
+.scroi{font-size:11px;color:var(--g);font-family:monospace;font-weight:700;margin-top:4px}
+
+.invprog{display:flex;justify-content:space-between;margin-bottom:16px}
+.istep{display:flex;flex-direction:column;align-items:center;gap:5px}
+.icirc{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;border:1.5px solid var(--c4);background:var(--c2);color:var(--t3)}
+.icirc.done{background:var(--g2);color:var(--g);border-color:var(--g)}
+.icirc.now{background:var(--o2);color:var(--o);border-color:var(--o)}
+.isl{font-size:10px;color:var(--t3);text-align:center;max-width:42px;line-height:1.3;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+
+/* LOGIN */
+.lpage{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 22px;background:var(--bg)}
+.lwm{font-weight:900;font-size:52px;letter-spacing:-3px;color:var(--t1);margin-bottom:4px;line-height:1}
+.ltag{font-size:14px;color:var(--t3);margin-bottom:32px;text-align:center;font-weight:500}
+.lcard{width:100%;background:var(--c1);border:1px solid var(--br);border-radius:18px;padding:22px;margin-bottom:14px}
+.lf{margin-bottom:14px}
+.ll{font-size:12px;font-weight:700;color:var(--t2);margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:.6px}
+.li{width:100%;background:var(--c2);border:1.5px solid var(--br);border-radius:11px;padding:13px 14px;font-size:15px;color:var(--t1);outline:none;font-family:inherit;font-weight:500;transition:border-color .15s}
+.li:focus{border-color:var(--o)}
+.li::placeholder{color:var(--t3)}
+.lbtn{width:100%;padding:15px;background:var(--o);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:4px;letter-spacing:.2px}
+.lbtn:active{background:#C5541A}
+.lfoot{text-align:center;font-size:12px;color:var(--t3);font-weight:500}
+.lfoot span{color:var(--o);font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-page" class="lpage">
+  <div class="lwm">WOS</div>
+  <div class="ltag">Wallest · Hasu Activos Inmobiliarios SL</div>
+  <div class="lcard">
+    <div class="lf"><label class="ll">Correo electrónico</label><input class="li" type="email" placeholder="tu@wallest.pro"></div>
+    <div class="lf" style="margin-bottom:0"><label class="ll">Contraseña</label><input class="li" type="password" placeholder="••••••••"></div>
+    <div style="display:flex;justify-content:flex-end;margin:10px 0 16px"><span style="color:var(--o);font-weight:700;font-size:13px;cursor:pointer">¿Olvidaste tu contraseña?</span></div>
+    <button class="lbtn" onclick="enterApp()">Iniciar sesión →</button>
+  </div>
+  <div class="lfoot">Desarrollado por <span>Berciamedia</span> para <span>Hasu SL</span></div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app" style="display:none">
+
+  <div class="top" id="topbar">
+    <div class="tlogo" id="tlogo">W</div>
+    <div class="back-btn" id="backbtn" onclick="goBack()">← Volver</div>
+    <div class="ttitle" id="ttitle">Bot</div>
+    <div class="tbtn acc" onclick="nav('bot','nb')">◎</div>
+  </div>
+
+  <div class="scroll" id="scroll">
+
+    <!-- BOT -->
+    <div class="sc on" id="s-bot" style="padding:0;margin:-16px -16px">
+      <div class="botw">
+        <div class="msgs" id="msgs">
+          <div class="dchip"><span>31 mar 2026</span></div>
+          <div class="msg bot"><div class="av avw">W</div><div><div class="bub">Hola Pato 👋<br><br>Tenés <strong>2 proyectos activos</strong>.<br><br>· Zurgena 1 — reforma 65%<br>· Cuevas 1 — en análisis<br><br>¿Qué arrancamos hoy?</div><div class="mtime">09:00</div></div></div>
+          <div class="msg u"><div class="av avu">P</div><div><div class="bub">API llama — piso en Zurgena, 100k, es de fondo</div><div class="mtime">09:08</div></div></div>
+          <div class="msg bot"><div class="av avw">W</div><div><div class="bub">Zurgena 2 creado en pipeline ✅<div class="bcrd"><div class="bcr"><span class="bck">Precio pedido</span><span class="bcv">€100.000</span></div><div class="bcr"><span class="bck">Oferta sugerida −10%</span><span class="bcv" style="color:var(--o)">€90.000</span></div><div class="bcr"><span class="bck">Fuente</span><span class="bcv">Fondo inmobiliario</span></div></div>¿Calculo ROI o esperamos la visita?</div><div class="mtime">09:08</div></div></div>
+          <div class="msg u"><div class="av avu">P</div><div><div class="bub">Leroy Merlín €340, materiales Zurgena 1</div><div class="mtime">09:31</div></div></div>
+          <div class="msg bot"><div class="av avw">W</div><div><div class="bub">Registrado en 3 lugares ✅<div class="bcrd"><div class="bcr"><span class="bck">Finanzas Zurgena 1</span><span class="bcv neg">−€340</span></div><div class="bcr"><span class="bck">Proveedor Leroy Merlín</span><span class="bcv" style="color:var(--g)">actualizado ✓</span></div><div class="bcr"><span class="bck">Flujo global HASU</span><span class="bcv" style="color:var(--g)">actualizado ✓</span></div></div></div><div class="mtime">09:31</div></div></div>
+        </div>
+        <div class="qbar">
+          <div class="qc" onclick="qs('factura')">📄 Factura</div>
+          <div class="qc" onclick="qs('saldo')">💰 Saldo</div>
+          <div class="qc" onclick="qs('obra')">🔨 Estado obra</div>
+          <div class="qc" onclick="qs('liquidación')">📋 Liquidación</div>
+          <div class="qc" onclick="qs('tarea')">📅 Tareas</div>
+        </div>
+        <div class="cinp">
+          <textarea class="cta" id="cta" rows="1" placeholder="Escribí, grabá o mandá foto…" oninput="autoH(this)"></textarea>
+          <div class="csend" onclick="sendMsg()">↑</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROYECTOS -->
+    <div class="sc" id="s-proj">
+      <div class="goal">
+        <div class="gtop"><span class="gtit">Objetivo Hasu · Dic 2027</span><span class="gpct">3.8%</span></div>
+        <div class="gamt">€ 38.400</div>
+        <div class="pb"><div class="pbf" style="width:3.8%;background:var(--o)"></div></div>
+        <div class="gsub">€961.600 restantes · 21 meses · €45.800/mes</div>
+      </div>
+      <div class="card">
+        <div class="cp" style="padding-bottom:0">
+          <div class="rht" style="margin-bottom:2px">Pipeline</div>
+          <div style="font-size:12px;color:var(--t3);font-weight:500;margin-bottom:2px">Ciclo de vida de cada inmueble</div>
+        </div>
+        <div class="pstrip">
+          <div class="ps done"><div class="psc">✓</div><div class="psn">Captado</div></div><div class="psline done"></div>
+          <div class="ps done"><div class="psc">✓</div><div class="psn">Análisis</div></div><div class="psline done"></div>
+          <div class="ps now"><div class="psc" style="font-size:18px">🏠</div><div class="psn">Comprado</div></div><div class="psline"></div>
+          <div class="ps now"><div class="psc" style="font-size:18px">🔨</div><div class="psn">Reforma</div></div><div class="psline"></div>
+          <div class="ps todo"><div class="psc">○</div><div class="psn">En venta</div></div><div class="psline"></div>
+          <div class="ps todo"><div class="psc">○</div><div class="psn">Cerrado</div></div>
+        </div>
+      </div>
+      <div class="rh"><div class="rht">Proyectos activos</div><div class="rha" onclick="nav('bot','nb')">+ Nuevo vía bot</div></div>
+      <div class="pjcard" onclick="showProj('zurgena')">
+        <div class="pjb"><div class="pji" style="background:var(--o2)">🏠</div><div style="flex:1;min-width:0"><div class="pjn">Zurgena 1</div><div class="pjl">📍 Zurgena, Almería</div><div style="display:flex;gap:5px;flex-wrap:wrap"><span class="tag to">JV 50/50</span><span class="tag ty">En reforma</span></div></div><div style="text-align:right;flex-shrink:0"><div class="pjrv" style="color:var(--g)">€16.250</div><div class="pjrs">saldo cuenta</div></div></div>
+        <div class="pjbar"><div class="pjbl"><span>Reforma</span><span style="color:var(--o)">65%</span></div><div class="pb"><div class="pbf" style="width:65%;background:var(--o)"></div></div></div>
+      </div>
+      <div class="pjcard" onclick="showProj('cuevas')">
+        <div class="pjb"><div class="pji" style="background:var(--b2)">🏢</div><div style="flex:1;min-width:0"><div class="pjn">Cuevas 1</div><div class="pjl">📍 Cuevas del Almanzora</div><div style="display:flex;gap:5px;flex-wrap:wrap"><span class="tag to">100% HASU</span><span class="tag tb">En análisis</span></div></div><div style="text-align:right;flex-shrink:0"><div class="pjrv" style="color:var(--y)">28.7%</div><div class="pjrs">ROI estimado</div></div></div>
+        <div class="pjbar"><div class="pjbl"><span>Due diligence</span><span style="color:var(--b)">40%</span></div><div class="pb"><div class="pbf" style="width:40%;background:var(--b)"></div></div></div>
+      </div>
+      <div class="pjcard" style="opacity:.5">
+        <div class="pjb"><div class="pji" style="background:var(--c3)">🏠</div><div style="flex:1;min-width:0"><div class="pjn">Zurgena 2 <span class="tag tg" style="font-size:10px;margin-left:4px">nuevo</span></div><div class="pjl">📍 Zurgena, Almería</div><div style="display:flex;gap:5px"><span class="tag tn">Captado</span><span class="tag tn">Visita pendiente</span></div></div><div style="text-align:right;flex-shrink:0"><div class="pjrv">€100k</div><div class="pjrs">precio pedido</div></div></div>
+      </div>
+    </div>
+
+    <!-- ZURGENA 1 -->
+    <div class="sc" id="s-zurgena">
+      <div class="phero">
+        <div class="phtop"><div class="phico" style="background:var(--o2)">🏠</div><div><div class="phn">Zurgena 1</div><div class="phm">JV 50/50 · José Luis Zurano · Almería</div></div></div>
+        <div class="phkpis">
+          <div class="phk"><div class="phkv" style="color:var(--y)">Reforma</div><div class="phkl">Estado</div></div>
+          <div class="phk"><div class="phkv">65%</div><div class="phkl">Avance</div></div>
+          <div class="phk"><div class="phkv" style="color:var(--g)">€16.250</div><div class="phkl">Saldo</div></div>
+        </div>
+      </div>
+      <div class="tabs" id="ztabs">
+        <div class="tab on" onclick="ztab('fin',this)">💰 Finanzas</div>
+        <div class="tab" onclick="ztab('ref',this)">🔨 Reforma</div>
+        <div class="tab" onclick="ztab('pen',this)">📋 Pendientes</div>
+        <div class="tab" onclick="ztab('bit',this)">📝 Bitácora</div>
+        <div class="tab" onclick="ztab('inv',this)">👤 Inversor</div>
+        <div class="tab" onclick="ztab('doc',this)">📄 Docs</div>
+      </div>
+      <div id="zt-fin">
+        <div class="kg"><div class="kb"><div class="kl">Inversión total</div><div class="kv">€74.000</div><div class="ks" style="color:var(--t3)">compra + reforma</div></div><div class="kb"><div class="kl">Beneficio est.</div><div class="kv" style="color:var(--o)">€28.300</div><div class="ks" style="color:var(--t3)">ROI 38.2%</div></div></div>
+        <div class="card"><div class="cp" style="padding-bottom:0"><div class="rh"><div class="rht">Movimientos</div><div class="rha">+ Agregar</div></div></div>
+        <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Fecha</th><th>Concepto</th><th>Importe</th></tr></thead><tbody>
+          <tr><td>31/03</td><td>Leroy Merlín materiales</td><td class="neg">−€340</td></tr>
+          <tr><td>31/03</td><td>Endesa electricidad</td><td class="neg">−€850</td></tr>
+          <tr><td>28/03</td><td>Albañilería fase 2</td><td class="neg">−€2.400</td></tr>
+          <tr><td>20/03</td><td>Aportación JV · Zurano</td><td class="pos">+€5.000</td></tr>
+          <tr><td>15/03</td><td>Cerámicos baños</td><td class="neg">−€1.240</td></tr>
+          <tr><td>01/03</td><td>Aportación Hasu</td><td class="pos">+€28.000</td></tr>
+        </tbody></table></div></div>
+      </div>
+      <div id="zt-ref" style="display:none">
+        <div class="kg"><div class="kb"><div class="kl">Presupuesto</div><div class="kv">€18.000</div></div><div class="kb"><div class="kl">Ejecutado</div><div class="kv" style="color:var(--o)">€11.750</div><div class="ks" style="color:var(--t3)">resta €6.250</div></div></div>
+        <div class="card"><div class="cp">
+          <div class="rh"><div class="rht">Partidas</div><div class="rha">+ Partida</div></div>
+          <div class="pt"><div class="ptr"><span class="ptn">Estructura y albañilería</span><span class="ptp" style="color:var(--y)">80%</span></div><div class="ptm">Pres. €5.000 · Ejec. €4.000 · Resta €1.000</div><div class="pb"><div class="pbf" style="width:80%;background:var(--y)"></div></div></div>
+          <div class="pt"><div class="ptr"><span class="ptn">Instalación eléctrica</span><span class="ptp" style="color:var(--g)">100% ✓</span></div><div class="ptm">Pres. €2.500 · Ejec. €2.500</div><div class="pb"><div class="pbf" style="width:100%;background:var(--g)"></div></div></div>
+          <div class="pt"><div class="ptr"><span class="ptn">Fontanería y saneamiento</span><span class="ptp" style="color:var(--g)">100% ✓</span></div><div class="ptm">Pres. €3.200 · Ejec. €3.200</div><div class="pb"><div class="pbf" style="width:100%;background:var(--g)"></div></div></div>
+          <div class="pt"><div class="ptr"><span class="ptn">Carpintería y cerrajería</span><span class="ptp" style="color:var(--r)">20%</span></div><div class="ptm">Pres. €2.800 · Ejec. €560 · Resta €2.240</div><div class="pb"><div class="pbf" style="width:20%;background:var(--r)"></div></div></div>
+          <div class="pt" style="border:none"><div class="ptr"><span class="ptn">Climatización</span><span class="ptp" style="color:var(--t3)">0%</span></div><div class="ptm">Pres. €1.500 · Ejec. €0</div><div class="pb"><div class="pbf" style="width:0%"></div></div></div>
+        </div></div>
+      </div>
+      <div id="zt-pen" style="display:none">
+        <div class="hint">Preguntale al bot "¿cómo va la obra?" para un resumen en tiempo real.</div>
+        <div class="rh"><div class="rht">En curso</div></div>
+        <div class="pend"><div class="pdot" style="background:var(--y)"></div><div><div class="ptxt">Albañilería fase 2 — tabiques</div><div class="pmeta">Construcciones López · desde 28/03</div></div></div>
+        <div class="pend"><div class="pdot" style="background:var(--y)"></div><div><div class="ptxt">Revestimiento baños</div><div class="pmeta">Materiales llegados · ETA viernes</div></div></div>
+        <div class="rh" style="margin-top:6px"><div class="rht">Pendientes</div><div class="rha">+ Tarea</div></div>
+        <div class="pend"><div class="pdot" style="background:var(--r)"></div><div><div class="ptxt">Contratar carpintero para ventanas</div><div class="pmeta">Alta prioridad · sin asignar</div></div></div>
+        <div class="pend"><div class="pdot" style="background:var(--t3)"></div><div><div class="ptxt">Presupuesto climatización</div><div class="pmeta">Media · Pato</div></div></div>
+        <div class="rh" style="margin-top:6px"><div class="rht" style="color:var(--g)">Completado ✓</div></div>
+        <div class="pend" style="opacity:.4"><div class="pdot" style="background:var(--g)"></div><div><div class="ptxt">Instalación eléctrica</div><div class="pmeta">Eléctrica Murillo · 10/03</div></div></div>
+        <div class="pend" style="opacity:.4"><div class="pdot" style="background:var(--g)"></div><div><div class="ptxt">Fontanería y saneamiento</div><div class="pmeta">Fontanería García · 10/03</div></div></div>
+      </div>
+      <div id="zt-bit" style="display:none">
+        <div class="card"><div class="cp">
+          <div class="rh"><div class="rht">Historial</div><div class="rha">+ Entrada</div></div>
+          <div class="tl">
+            <div class="tli"><div class="tldot" style="background:var(--o)"></div><div class="tlw">31 MAR · 09:31</div><div class="tlt">Leroy Merlín €340 materiales. Registrado automáticamente en finanzas, proveedor y flujo HASU.</div><div class="tlwho">Bot IA</div></div>
+            <div class="tli"><div class="tldot" style="background:var(--y)"></div><div class="tlw">28 MAR · 16:00</div><div class="tlt">Visita obra. Tabiques 80%. López termina en 5 días. Sin desviación de presupuesto.</div><div class="tlwho">Patricio Fávora</div></div>
+            <div class="tli"><div class="tldot" style="background:var(--b)"></div><div class="tlw">20 MAR · 11:30</div><div class="tlt">Aportación JV €5.000 de José Luis Zurano. Saldo sube a €16.250.</div><div class="tlwho">Bot IA</div></div>
+            <div class="tli" style="margin-bottom:0"><div class="tldot" style="background:var(--g)"></div><div class="tlw">10 MAR · 09:00</div><div class="tlt">Fontanería y saneamiento completados. Certificado en documentos.</div><div class="tlwho">Silvia Bergoglio</div></div>
+          </div>
+        </div></div>
+      </div>
+      <div id="zt-inv" style="display:none">
+        <div class="card"><div class="cp">
+          <div style="font-weight:800;font-size:16px;color:var(--t1);margin-bottom:2px">José Luis Zurano</div>
+          <div style="font-size:12px;color:var(--t3);margin-bottom:14px;font-weight:500">Portal inversor JV 50/50</div>
+          <div class="invprog">
+            <div class="istep"><div class="icirc done">✓</div><div class="isl">Compra</div></div>
+            <div class="istep"><div class="icirc done">✓</div><div class="isl">Plan.</div></div>
+            <div class="istep"><div class="icirc now">⚡</div><div class="isl">Reforma</div></div>
+            <div class="istep"><div class="icirc todo">○</div><div class="isl">Comercial</div></div>
+            <div class="istep"><div class="icirc todo">○</div><div class="isl">Liquid.</div></div>
+          </div>
+        </div></div>
+        <div class="kg"><div class="kb"><div class="kl">Tu aportación</div><div class="kv">€28.000</div></div><div class="kb"><div class="kl">Retorno est.</div><div class="kv" style="color:var(--g)">€14.150</div><div class="ks">ROI 50.5%</div></div></div>
+        <div class="card"><div class="cp"><div class="rht" style="margin-bottom:10px">Escenarios</div>
+          <div class="scens">
+            <div class="scen"><div class="scl">Conserv.</div><div class="scv">€9.800</div><div class="scroi">35% ROI</div></div>
+            <div class="scen real"><div class="scl">Realista ★</div><div class="scv">€14.150</div><div class="scroi">50.5% ROI</div></div>
+            <div class="scen"><div class="scl">Optimista</div><div class="scv">€18.500</div><div class="scroi">66% ROI</div></div>
+          </div>
+        </div></div>
+        <div class="hint">📧 Informe automático cada viernes — el bot lo genera y envía solo.</div>
+      </div>
+      <div id="zt-doc" style="display:none">
+        <div class="card"><div class="cp">
+          <div class="rh"><div class="rht">Documentos</div><div class="rha">+ Subir</div></div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="background:var(--c2);border-radius:12px;padding:13px;display:flex;gap:11px;align-items:center;border:1px solid var(--br)"><span style="font-size:20px">📄</span><div><div style="font-size:14px;font-weight:700;color:var(--t1)">Escritura de compra</div><div style="font-size:12px;color:var(--t3);margin-top:2px;font-weight:500">Notaría Almería · ene 2026</div></div></div>
+            <div style="background:var(--c2);border-radius:12px;padding:13px;display:flex;gap:11px;align-items:center;border:1px solid var(--br)"><span style="font-size:20px">📋</span><div><div style="font-size:14px;font-weight:700;color:var(--t1)">Contrato cuentas en participación</div><div style="font-size:12px;color:var(--t3);margin-top:2px;font-weight:500">JV José Luis Zurano · 50/50</div></div></div>
+            <div style="background:var(--c2);border-radius:12px;padding:13px;display:flex;gap:11px;align-items:center;border:1px solid var(--br)"><span style="font-size:20px">🧾</span><div><div style="font-size:14px;font-weight:700;color:var(--t1)">Facturas de reforma (7)</div><div style="font-size:12px;color:var(--t3);margin-top:2px;font-weight:500">Total €11.750 · última hoy</div></div></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- CUEVAS -->
+    <div class="sc" id="s-cuevas">
+      <div class="phero">
+        <div class="phtop"><div class="phico" style="background:var(--b2)">🏢</div><div><div class="phn">Cuevas 1</div><div class="phm">100% HASU · Bankinter REO · 5 unidades</div></div></div>
+        <div class="phkpis">
+          <div class="phk"><div class="phkv" style="color:var(--b)">Análisis</div><div class="phkl">Estado</div></div>
+          <div class="phk"><div class="phkv" style="color:var(--o)">28.7%</div><div class="phkl">ROI est.</div></div>
+          <div class="phk"><div class="phkv">€210k</div><div class="phkl">Precio</div></div>
+        </div>
+      </div>
+      <div class="card"><div class="cp">
+        <div class="rht" style="margin-bottom:12px">Due diligence</div>
+        <div style="font-size:14px;line-height:2.2;font-weight:500;color:var(--t1)">
+          <div>✅ Análisis de mercado completado</div><div>✅ Rentabilidad calculada — ROI 28.7%</div><div>✅ Contacto Bankinter iniciado</div>
+          <div style="color:var(--t3)">⬜ Visita al inmueble</div><div style="color:var(--t3)">⬜ Valoración técnica</div><div style="color:var(--t3)">⬜ Estructura financiera</div>
+        </div>
+        <div style="height:1px;background:var(--br);margin:14px 0"></div>
+        <div class="rht" style="margin-bottom:10px">Números clave</div>
+        <div style="background:var(--c2);border-radius:12px;padding:13px;border:1px solid var(--br)">
+          <div style="display:flex;justify-content:space-between;padding:4px 0;font-size:13px"><span style="color:var(--t3);font-weight:500">Precio €/m²</span><span style="font-family:monospace;font-weight:800;color:var(--t1)">€600/m²</span></div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;font-size:13px"><span style="color:var(--t3);font-weight:500">Reforma estimada</span><span style="font-family:monospace;font-weight:800;color:var(--t1)">€75.000</span></div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;font-size:13px"><span style="color:var(--t3);font-weight:500">Precio venta objetivo</span><span style="font-family:monospace;font-weight:800;color:var(--t1)">€380.000</span></div>
+          <div style="display:flex;justify-content:space-between;padding:4px 0;font-size:13px"><span style="color:var(--t3);font-weight:500">Beneficio estimado</span><span style="font-family:monospace;font-weight:800;color:var(--g)">+€87.900</span></div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- MERCADO -->
+    <div class="sc" id="s-merc">
+      <div style="display:flex;gap:9px;margin-bottom:12px">
+        <input style="flex:1;background:var(--c1);border:1.5px solid var(--br);border-radius:12px;padding:11px 14px;font-size:14px;color:var(--t1);outline:none;font-family:inherit;font-weight:500" type="text" value="Cuevas del Almanzora" placeholder="Zona, municipio…" onfocus="this.style.borderColor='var(--o)'" onblur="this.style.borderColor='var(--br)'">
+        <button style="padding:11px 16px;background:var(--o);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit">Buscar</button>
+      </div>
+      <div class="mtabs">
+        <div class="mtab on" onclick="mtab('test',this)">🗂 Testigos</div>
+        <div class="mtab" onclick="mtab('estudio',this)">📊 En estudio</div>
+        <div class="mtab" onclick="mtab('scraper',this)">🔍 Scraper</div>
+      </div>
+      <div id="mt-test">
+        <div style="font-size:13px;color:var(--t3);margin-bottom:11px;padding:11px 13px;background:var(--c2);border-radius:11px;line-height:1.5;font-weight:500;border:1px solid var(--br)">Inmuebles vistos o recibidos por WhatsApp. Sin análisis — guardados para no perder el dato.</div>
+        <div class="rh"><div class="rht">Testigos (4)</div><div class="rha" onclick="qs('nuevo testigo')">+ Vía bot</div></div>
+        <div class="testigo"><div><div class="testp">€72.000</div><div class="testa">C/ Sol 3 · Huércal-Overa · 3 hab · 80m²</div><div style="font-size:12px;color:var(--t3);font-weight:500">Recibido 29/03 · API Martínez</div></div><div class="testbtn">→ Calcular</div></div>
+        <div class="testigo"><div><div class="testp">€55.000</div><div class="testa">Avda. España 14 · Vera · 2 hab · 65m²</div><div style="font-size:12px;color:var(--t3);font-weight:500">Recibido 27/03 · alerta Idealista</div></div><div class="testbtn">→ Calcular</div></div>
+        <div class="testigo"><div><div class="testp">€38.000</div><div class="testa">C/ Nueva 7 · Purchena · 2 hab · 60m²</div><div style="font-size:12px;color:var(--t3);font-weight:500">Recibido 25/03 · WhatsApp grupo</div></div><div class="testbtn">→ Calcular</div></div>
+        <div class="testigo" style="opacity:.4"><div><div class="testp">€120.000</div><div class="testa">C/ Mayor 2 · Mojácar · descartado</div><div style="font-size:12px;color:var(--t3);font-weight:500">Precio alto · 20/03</div></div><div class="testbtn" style="pointer-events:none">→ Calcular</div></div>
+      </div>
+      <div id="mt-estudio" style="display:none">
+        <div style="font-size:13px;color:var(--t3);margin-bottom:11px;padding:11px 13px;background:var(--c2);border-radius:11px;line-height:1.5;font-weight:500;border:1px solid var(--br)">Pasaron por la calculadora. Tienen ROI. Editables y descargables.</div>
+        <div class="imcard"><div class="imb"><div class="imp">€ 85.000</div><div class="ima">C/ Cervantes 12 · Cuevas del Almanzora · 3 hab · 90m²</div><div style="display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap"><span class="tag tn">3 hab</span><span class="tag tn">90 m²</span><span class="tag ty">Reformar</span></div><div class="imroi">↗ ROI estimado 22.4%</div></div><div class="imft"><span class="imftt">Analizado 28/03</span><span class="imfta">Editar análisis →</span></div></div>
+        <div class="imcard"><div class="imb"><div class="imp">€ 210.000</div><div class="ima">C/ Mayor 5 · Cuevas — Edificio Bankinter REO (5 uds)</div><div style="display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap"><span class="tag tn">5 uds</span><span class="tag tn">350 m²</span><span class="tag tb">REO</span></div><div class="imroi">↗ ROI estimado 28.7% — Cuevas 1</div></div><div class="imft"><span class="imftt">Análisis avanzado</span><span class="imfta">Editar análisis →</span></div></div>
+        <div class="imcard"><div class="imb"><div class="imp">€ 62.000</div><div class="ima">Avda. Mediterráneo 3 · Cuevas · 2 hab · 72m²</div><div style="display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap"><span class="tag tn">2 hab</span><span class="tag tn">72 m²</span><span class="tag tg">Buen estado</span></div><div class="imroi">↗ ROI estimado 19.1%</div></div><div class="imft"><span class="imftt">Analizado 25/03</span><span class="imfta">Editar análisis →</span></div></div>
+      </div>
+      <div id="mt-scraper" style="display:none">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><div style="width:7px;height:7px;border-radius:50%;background:var(--g);flex-shrink:0"></div><span style="font-size:12px;color:var(--t3);font-family:monospace;font-weight:600">IDEALISTA · 24 RESULTADOS · €742/M² PROM.</span></div>
+        <div style="display:flex;gap:5px;margin-bottom:11px;flex-wrap:wrap"><span class="tag tn" style="cursor:pointer">Compra</span><span class="tag tn" style="cursor:pointer">€40k–€150k</span><span class="tag tn" style="cursor:pointer">+2 hab</span><span class="tag tn" style="cursor:pointer">Más baratos</span></div>
+        <div class="imcard"><div class="imb"><div class="imp">€ 48.000</div><div class="ima">C/ Real 7 · Los Gallardos · 3 hab · 85m²</div><div style="display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap"><span class="tag ty">Reformar</span><span class="tag tn">€565/m²</span></div><div class="imroi">↗ ROI estimado 17.8%</div></div><div class="imft"><span class="imftt">Scrapeado hoy</span><span class="imfta">Guardar / Calcular →</span></div></div>
+        <div class="imcard"><div class="imb"><div class="imp">€ 95.000</div><div class="ima">C/ Constitución 18 · Zurgena · dúplex · 4 hab</div><div style="display:flex;gap:5px;margin-bottom:9px;flex-wrap:wrap"><span class="tag tn">4 hab</span><span class="tag tn">110 m²</span><span class="tag tn">€863/m²</span></div><div class="imroi">↗ ROI estimado 20.3%</div></div><div class="imft"><span class="imftt">Scrapeado hoy</span><span class="imfta">Guardar / Calcular →</span></div></div>
+        <div style="text-align:center;padding:12px 0;font-size:12px;color:var(--t3);font-weight:600">Tocá un resultado para guardarlo como testigo o calcularlo</div>
+      </div>
+    </div>
+
+    <!-- HASU -->
+    <div class="sc" id="s-hasu">
+      <div class="slabel">Salud de la empresa</div>
+      <div class="hgrid">
+        <div class="hcard"><div class="hcl">Capital Hasu</div><div class="hcv">€38.400</div><div class="hcs" style="color:var(--g)">▲ 12% vs mes ant.</div></div>
+        <div class="hcard"><div class="hcl">Objetivo 1M€</div><div class="hcv" style="color:var(--o)">3.8%</div><div style="height:3px;background:var(--c3);border-radius:2px;margin:7px 0 0;overflow:hidden"><div style="height:100%;width:3.8%;background:var(--o);border-radius:2px"></div></div></div>
+        <div class="hcard"><div class="hcl">Proyectos</div><div class="hcv">2</div><div class="hcs" style="color:var(--t3)">1 reforma · 1 análisis</div></div>
+        <div class="hcard"><div class="hcl">ROI medio</div><div class="hcv" style="color:var(--g)">26.4%</div><div class="hcs" style="color:var(--t3)">activos</div></div>
+        <div class="hcard"><div class="hcl">Inversores</div><div class="hcv">1</div><div class="hcs" style="color:var(--t3)">José Luis · JV</div></div>
+        <div class="hcard"><div class="hcl">Gasto reforma</div><div class="hcv">€11.750</div><div class="hcs" style="color:var(--r)">+€3.590 este mes</div></div>
+      </div>
+      <div class="card" style="margin-bottom:13px"><div class="cp">
+        <div class="rh"><div class="rht">Cuentas bancarias</div><div class="rha">+ Cuenta</div></div>
+        <div class="ctar"><div><div class="ctan">Cuenta principal HASU</div><div class="ctab">Bankinter · ****4821</div></div><div class="ctas">€38.400</div></div>
+        <div class="ctar"><div><div class="ctan">Cuenta Zurgena 1</div><div class="ctab">Bankinter · ****2204</div></div><div class="ctas">€16.250</div></div>
+        <div class="ctar" style="border:none"><div><div class="ctan">Cuenta Cuevas 1</div><div class="ctab" style="color:var(--t3)">Sin asignar</div></div><div class="ctas" style="color:var(--t3)">—</div></div>
+      </div></div>
+      <div class="slabel">Módulos empresa</div>
+      <div class="hmod"><div class="hmico" style="background:var(--b2)">🔧</div><div><div class="hmn">Proveedores</div><div class="hmd">Leroy · López · García · Endesa</div></div><div class="hmarr">›</div></div>
+      <div class="hmod"><div class="hmico" style="background:var(--y2)">🧾</div><div><div class="hmn">Fiscal y gestoría</div><div class="hmd">IVA Q1 · IRPF · documentos</div></div><div class="hmarr">›</div></div>
+      <div class="hmod"><div class="hmico" style="background:var(--g2)">📊</div><div><div class="hmn">Flujo de caja global</div><div class="hmd">Todos los proyectos consolidados</div></div><div class="hmarr">›</div></div>
+      <div class="hmod" onclick="showAdmin()"><div class="hmico" style="background:var(--o2)">⚙</div><div><div class="hmn">Usuarios y permisos</div><div class="hmd">Roles · accesos · proyectos</div></div><div class="hmarr">›</div></div>
+      <div class="hmod"><div class="hmico" style="background:var(--c3)">📁</div><div><div class="hmn">Docs de empresa</div><div class="hmd">Estatutos · contratos · CIF</div></div><div class="hmarr">›</div></div>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="sc" id="s-admin">
+      <div class="card"><div class="cp">
+        <div class="rh"><div class="rht">Usuarios</div><div class="rha">+ Invitar</div></div>
+        <div class="urow"><div class="uav" style="background:#E8621A">PF</div><div style="flex:1"><div class="un">Patricio Fávora</div><div class="ue">pato@wallest.pro</div></div><span class="tag to">Admin</span></div>
+        <div class="urow"><div class="uav" style="background:#7C3AED">SB</div><div style="flex:1"><div class="un">Silvia Bergoglio</div><div class="ue">silvia@wallest.pro</div></div><span class="tag to">Admin</span></div>
+        <div class="urow"><div class="uav" style="background:#2563EB">JL</div><div style="flex:1"><div class="un">José Luis Zurano</div><div class="ue">jlzurano@gmail.com</div></div><span class="tag tb">PM · Inversor</span></div>
+        <div class="urow" style="border:none"><div class="uav" style="background:#16A34A">MA</div><div style="flex:1"><div class="un">Marcela Adorno</div><div class="ue">marcela@wallest.pro</div></div><span class="tag tg">PM</span></div>
+      </div></div>
+      <div class="card"><div class="cp">
+        <div style="font-weight:800;font-size:15px;color:var(--t1);margin-bottom:2px">Permisos — José Luis Zurano</div>
+        <div style="font-size:12px;color:var(--t3);margin-bottom:13px;font-weight:500">PM · Inversor JV</div>
+        <div class="permrow"><div><div class="perml">Zurgena 1</div><div class="perms">Ver y cargar notas de campo</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="permrow"><div><div class="perml">Cuevas 1</div><div class="perms">Sin acceso</div></div><div class="tog" onclick="this.classList.toggle('on')"></div></div>
+        <div class="permrow"><div><div class="perml">Portal inversor</div><div class="perms">inversores.wallest.pro</div></div><div class="tog on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="permrow" style="border:none"><div><div class="perml" style="color:var(--t3)">Finanzas HASU</div><div class="perms">Siempre bloqueado</div></div><div class="tog" style="opacity:.25;pointer-events:none"></div></div>
+      </div></div>
+    </div>
+
+  </div>
+
+  <div class="nav">
+    <div class="ni on" id="nb" onclick="nav('bot','nb')"><div class="ni-i">◎</div><div class="ni-l">Bot</div></div>
+    <div class="ni" id="np" onclick="nav('proj','np')"><div class="ni-i">⊞</div><div class="ni-l">Proyectos</div></div>
+    <div class="ni" id="nm" onclick="nav('merc','nm')"><div class="ni-i">🔍</div><div class="ni-l">Mercado</div></div>
+    <div class="ni" id="nh" onclick="nav('hasu','nh')"><div class="ni-i">🏢</div><div class="ni-l">HASU</div></div>
+  </div>
+
+</div>
+
+<script>
+const T={bot:'Bot',proj:'Proyectos',merc:'Mercado',hasu:'HASU',admin:'Admin',zurgena:'Zurgena 1',cuevas:'Cuevas 1'};
+
+function enterApp(){
+  document.getElementById('login-page').style.display='none';
+  document.getElementById('app').style.display='flex';
+}
+
+function nav(id,nid){
+  show(id);
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  const el=document.getElementById(nid);
+  if(el)el.classList.add('on');
+}
+
+function show(id){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+  const el=document.getElementById('s-'+id);
+  if(el)el.classList.add('on');
+  const t=document.getElementById('ttitle');
+  if(T[id])t.textContent=T[id];
+  document.getElementById('scroll').scrollTop=0;
+  const isDetail=['zurgena','cuevas','admin'].includes(id);
+  document.getElementById('tlogo').style.display=isDetail?'none':'flex';
+  document.getElementById('backbtn').classList.toggle('show',isDetail);
+}
+
+function goBack(){
+  const cur=document.querySelector('.sc.on');
+  if(!cur)return;
+  const id=cur.id.replace('s-','');
+  if(id==='admin')nav('hasu','nh');
+  else nav('proj','np');
+}
+
+function showProj(p){
+  show(p);
+  ['fin','ref','pen','bit','inv','doc'].forEach(t=>{
+    const el=document.getElementById('zt-'+t);
+    if(el)el.style.display=t==='fin'?'block':'none';
+  });
+  const tr=document.querySelector('#s-'+p+' .tabs');
+  if(tr)tr.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',i===0));
+}
+
+function showAdmin(){show('admin');}
+
+function ztab(name,el){
+  ['fin','ref','pen','bit','inv','doc'].forEach(t=>{
+    const d=document.getElementById('zt-'+t);
+    if(d)d.style.display=t===name?'block':'none';
+  });
+  el.closest('.tabs').querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function mtab(name,el){
+  ['test','estudio','scraper'].forEach(t=>{
+    const d=document.getElementById('mt-'+t);
+    if(d)d.style.display=t===name?'block':'none';
+  });
+  el.closest('.mtabs').querySelectorAll('.mtab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+}
+
+function autoH(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,80)+'px';}
+
+const resp={
+  saldo:'Saldo cuenta Zurgena 1: <strong style="color:var(--g)">€16.250</strong><br><br>Ingresos: €33.000<br>Egresos: €16.750',
+  factura:'¿De qué proyecto y cuánto?<br>Podés mandarme foto de la factura directamente.',
+  obra:'<strong>Obra Zurgena 1 — 65%</strong><br><br>✅ En curso: albañilería fase 2<br>✅ En curso: revestimiento baños<br>⏳ Pendiente: carpintería ventanas<br>⏳ Pendiente: climatización<br><br>López termina fase 2 el viernes. Sin desviación de presupuesto.',
+  tarea:'<strong>Pendientes Zurgena 1:</strong><br><br>🔴 Carpintero ventanas — alta<br>🟡 Presupuesto climatización<br>⚪ Fotografiar obra',
+  liquidación:'📋 Generando borrador de liquidación parcial — Zurgena 1<br><br>Se enviará a José Luis el próximo viernes automáticamente.',
+  testigo:'Testigo guardado ✅<br>¿Querés agregarle notas o lo dejo solo con la dirección?',
+};
+
+function sendMsg(){
+  const ta=document.getElementById('cta');
+  const txt=ta.value.trim();if(!txt)return;
+  addBub(txt,'u');ta.value='';ta.style.height='auto';
+  setTimeout(showTyping,300);
+  setTimeout(()=>{
+    rmTyping();
+    const low=txt.toLowerCase();
+    let r='Entendido. ¿A qué proyecto lo asigno?';
+    for(const[k,v]of Object.entries(resp))if(low.includes(k)){r=v;break;}
+    addBub(r,'bot');
+  },1000);
+}
+
+function qs(t){document.getElementById('cta').value=t;sendMsg();}
+
+function addBub(txt,role){
+  const area=document.getElementById('msgs');
+  const now=new Date();
+  const time=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  const d=document.createElement('div');d.className='msg '+role;
+  const av=role==='bot'?'<div class="av avw">W</div>':'<div class="av avu">P</div>';
+  d.innerHTML=av+`<div><div class="bub">${txt}</div><div class="mtime">${time}</div></div>`;
+  area.appendChild(d);area.scrollTop=area.scrollHeight;
+}
+
+function showTyping(){
+  const area=document.getElementById('msgs');
+  const d=document.createElement('div');d.className='msg bot';d.id='typ';
+  const dots=['<span style="display:inline-flex;gap:5px;align-items:center;padding:2px 0">'];
+  for(let i=0;i<3;i++)dots.push(`<span style="width:7px;height:7px;border-radius:50%;background:#555;display:inline-block;animation:bl .9s ${i*.2}s infinite"></span>`);
+  dots.push('</span>');
+  d.innerHTML='<div class="av avw">W</div><div><div class="bub" style="padding:12px 14px">'+dots.join('')+'</div></div>';
+  area.appendChild(d);area.scrollTop=area.scrollHeight;
+}
+function rmTyping(){const e=document.getElementById('typ');if(e)e.remove();}
+
+const s=document.createElement('style');
+s.textContent='@keyframes bl{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1.1)}}';
+document.head.appendChild(s);
+
+document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('cta').addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}
+  });
+});
+</script>
+</body>
+</html>

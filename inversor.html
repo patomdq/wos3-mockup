@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Portal Inversores — Wallest</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#0A0A0A;color:#FFF;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--o:#F26E1F;--o2:rgba(242,110,31,0.18);--o3:rgba(242,110,31,0.08);--g:#22C55E;--g2:rgba(34,197,94,0.15);--r:#EF4444;--b:#60A5FA;--y:#F59E0B;--bg:#0A0A0A;--c1:#141414;--c2:#1E1E1E;--c3:#282828;--br:rgba(255,255,255,0.08);--t1:#FFFFFF;--t2:#CCCCCC;--t3:#888}
+.page{max-width:430px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.lpage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 22px;background:var(--bg)}
+.brand-area{text-align:center;margin-bottom:32px}
+.brand-logo-wrap{width:52px;height:52px;background:var(--o);border-radius:14px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#fff;margin:0 auto 12px}
+.brand-name{font-weight:900;font-size:28px;letter-spacing:-1px;color:var(--t1);margin-bottom:3px}
+.brand-sub{font-size:13px;color:var(--t3);font-weight:500;line-height:1.4}
+.lcard{width:100%;background:var(--c1);border:1px solid var(--br);border-radius:18px;padding:22px;margin-bottom:14px}
+.lcard-title{font-weight:800;font-size:18px;color:var(--t1);margin-bottom:3px}
+.lcard-sub{font-size:13px;color:var(--t3);margin-bottom:18px;font-weight:500}
+.lf{margin-bottom:13px}
+.ll{font-size:11px;font-weight:700;color:var(--t3);margin-bottom:6px;display:block;text-transform:uppercase;letter-spacing:.8px}
+.li{width:100%;background:var(--c2);border:1.5px solid var(--br);border-radius:11px;padding:13px 14px;font-size:15px;color:var(--t1);outline:none;font-family:inherit;font-weight:500}
+.li:focus{border-color:var(--o);outline:none}
+.li::placeholder{color:var(--t3)}
+.lbtn{width:100%;padding:15px;background:var(--o);color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:4px}
+.lfoot{text-align:center;font-size:12px;color:var(--t3);font-weight:500;margin-top:14px}
+.lfoot span{color:var(--o);font-weight:700}
+#portal{display:none;flex-direction:column;min-height:100vh;background:var(--bg)}
+.pheader{background:var(--c1);border-bottom:1px solid var(--br);padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.ph-logo{width:32px;height:32px;background:var(--o);border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff;flex-shrink:0}
+.ph-title{font-weight:800;font-size:15px;flex:1;color:var(--t1)}
+.ph-user{font-size:11px;color:var(--t3);font-weight:600;margin-top:1px}
+.ph-out{font-size:12px;font-weight:700;color:var(--t3);cursor:pointer;padding:7px 12px;border-radius:9px;background:var(--c2);border:1px solid var(--br)}
+.pcontent{padding:16px;flex:1}
+.hero{background:var(--c1);border:1px solid var(--br);border-radius:18px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:var(--o3);border-radius:50%}
+.hero-tag{font-size:11px;font-weight:800;background:var(--o2);color:var(--o);padding:4px 10px;border-radius:20px;display:inline-block;margin-bottom:12px;position:relative;z-index:1}
+.hero-name{font-weight:900;font-size:26px;color:var(--t1);letter-spacing:-1px;margin-bottom:3px;position:relative;z-index:1;line-height:1}
+.hero-loc{font-size:13px;color:var(--t3);margin-bottom:18px;font-weight:500;position:relative;z-index:1}
+.hero-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;position:relative;z-index:1}
+.hk{background:rgba(255,255,255,0.05);border-radius:11px;padding:11px;text-align:center;border:1px solid var(--br)}
+.hkv{font-weight:800;font-size:16px;color:var(--t1)}
+.hkl{font-size:10px;color:var(--t3);margin-top:3px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.card{background:var(--c1);border:1px solid var(--br);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.cp{padding:16px}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--br);margin-bottom:14px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:10px 18px;font-size:13px;font-weight:700;color:var(--t3);cursor:pointer;border-bottom:2.5px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab.on{color:var(--o);border-bottom-color:var(--o)}
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kb{background:var(--c2);border-radius:14px;padding:14px;border:1px solid var(--br)}
+.kl{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:6px}
+.kv{font-weight:800;font-size:22px;line-height:1;color:var(--t1)}
+.ks{font-size:12px;color:var(--t3);margin-top:5px;font-weight:600}
+.scens{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.scen{background:var(--c2);border:1px solid var(--br);border-radius:12px;padding:13px 8px;text-align:center}
+.scen.real{background:var(--o2);border-color:rgba(242,110,31,0.35)}
+.scl{font-size:10px;font-weight:800;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.scen.real .scl{color:var(--o)}
+.scv{font-weight:800;font-size:15px;color:var(--t1)}
+.scen.real .scv{color:var(--o);font-size:16px}
+.scroi{font-size:11px;color:var(--g);font-family:monospace;font-weight:700;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;padding:8px 12px;text-align:left;border-bottom:1px solid var(--br);background:var(--c2)}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--br);font-size:13px;color:var(--t1);font-weight:500}
+.tbl tr:last-child td{border-bottom:none}
+.pos{color:var(--g);font-family:monospace;font-size:12px;font-weight:800}
+.neg{color:var(--r);font-family:monospace;font-size:12px;font-weight:800}
+.tl{padding-left:20px;position:relative}
+.tl::before{content:'';position:absolute;left:6px;top:5px;bottom:0;width:1.5px;background:var(--c3)}
+.tli{position:relative;margin-bottom:16px}
+.tldot{position:absolute;left:-16px;top:4px;width:9px;height:9px;border-radius:50%;border:2.5px solid var(--bg)}
+.tlw{font-size:11px;color:var(--t3);font-family:monospace;margin-bottom:4px;font-weight:700;letter-spacing:.5px}
+.tlt{font-size:14px;line-height:1.5;color:var(--t1);font-weight:500}
+.tlwho{font-size:12px;color:var(--o);margin-top:4px;font-weight:700}
+.informe{background:var(--o3);border:1px solid rgba(242,110,31,0.2);border-radius:13px;padding:14px 16px;display:flex;gap:11px;align-items:flex-start}
+.inf-title{font-size:14px;font-weight:800;color:var(--t1);margin-bottom:3px}
+.inf-txt{font-size:13px;color:var(--t3);line-height:1.5;font-weight:500}
+.rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.rht{font-size:15px;font-weight:800;color:var(--t1)}
+.rhs{font-size:12px;color:var(--t3);font-weight:600}
+.pb{height:4px;background:var(--c3);border-radius:2px;overflow:hidden;margin-top:8px}
+.pbf{height:100%;border-radius:2px;background:var(--o)}
+.prog-steps{display:flex;justify-content:space-between;position:relative;margin-bottom:8px}
+.prog-steps::before{content:'';position:absolute;top:16px;left:5%;right:5%;height:1.5px;background:var(--c3)}
+.pstep{display:flex;flex-direction:column;align-items:center;gap:5px;z-index:1}
+.pcirc{width:33px;height:33px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;border:1.5px solid var(--c3);background:var(--c2);color:var(--t3)}
+.pcirc.done{border-color:var(--g);background:var(--g2);color:var(--g)}
+.pcirc.now{border-color:var(--o);background:var(--o2);color:var(--o)}
+.plbl{font-size:10px;color:var(--t3);text-align:center;max-width:44px;line-height:1.3;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.plbl.now{color:var(--o)}
+</style>
+</head>
+<body>
+<div class="page" id="login-view">
+  <div class="lpage">
+    <div class="brand-area">
+      <div class="brand-logo-wrap">W</div>
+      <div class="brand-name">Wallest</div>
+      <div class="brand-sub">Portal de Inversores<br>Hasu Activos Inmobiliarios SL</div>
+    </div>
+    <div class="lcard">
+      <div class="lcard-title">Acceso inversor</div>
+      <div class="lcard-sub">Consultá el estado de tu inversión en tiempo real</div>
+      <div class="lf"><label class="ll">Correo electrónico</label><input class="li" type="email" placeholder="tu@email.com"></div>
+      <div class="lf" style="margin-bottom:0"><label class="ll">Contraseña</label><input class="li" type="password" placeholder="••••••••"></div>
+      <div style="text-align:right;margin:10px 0 16px"><span style="color:var(--o);font-weight:700;font-size:13px;cursor:pointer">¿Olvidaste tu contraseña?</span></div>
+      <button class="lbtn" onclick="enterPortal()">Ver mi inversión →</button>
+    </div>
+    <div class="lfoot">Portal seguro · <span>Berciamedia</span> para <span>Hasu SL</span></div>
+  </div>
+</div>
+<div class="page" id="portal">
+  <div class="pheader">
+    <div class="ph-logo">W</div>
+    <div><div class="ph-title">Portal Inversores</div><div class="ph-user">José Luis Zurano</div></div>
+    <div class="ph-out" onclick="logout()">Salir</div>
+  </div>
+  <div class="pcontent">
+    <div class="hero">
+      <div class="hero::before"></div>
+      <div class="hero-tag">JV 50/50</div>
+      <div class="hero-name">Zurgena 1</div>
+      <div class="hero-loc">Zurgena, Almería · Compra ene 2026</div>
+      <div class="hero-kpis">
+        <div class="hk"><div class="hkv" style="color:#F59E0B">Reforma</div><div class="hkl">Estado</div></div>
+        <div class="hk"><div class="hkv">65%</div><div class="hkl">Avance</div></div>
+        <div class="hk"><div class="hkv" style="color:#22C55E">€14.150</div><div class="hkl">Retorno est.</div></div>
+      </div>
+    </div>
+    <div class="card"><div class="cp">
+      <div class="rh"><div class="rht">Progreso de la operación</div></div>
+      <div class="prog-steps">
+        <div class="pstep"><div class="pcirc done">✓</div><div class="plbl">Compra</div></div>
+        <div class="pstep"><div class="pcirc done">✓</div><div class="plbl">Plan.</div></div>
+        <div class="pstep"><div class="pcirc now">⚡</div><div class="plbl now">Reforma</div></div>
+        <div class="pstep"><div class="pcirc todo">○</div><div class="plbl">Comercial</div></div>
+        <div class="pstep"><div class="pcirc todo">○</div><div class="plbl">Liquid.</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--t3);margin-top:10px;margin-bottom:5px"><span>Avance de obra</span><span style="color:var(--o)">65%</span></div>
+      <div class="pb"><div class="pbf" style="width:65%"></div></div>
+    </div></div>
+    <div class="tabs">
+      <div class="tab on" onclick="itab('res',this)">Resumen</div>
+      <div class="tab" onclick="itab('mov',this)">Movimientos</div>
+      <div class="tab" onclick="itab('bit',this)">Bitacora</div>
+    </div>
+    <div id="it-res">
+      <div class="kg">
+        <div class="kb"><div class="kl">Tu aportacion</div><div class="kv">28.000</div><div class="ks" style="color:var(--t3)">50% del capital</div></div>
+        <div class="kb"><div class="kl">Retorno est.</div><div class="kv" style="color:var(--g)">14.150</div><div class="ks">ROI 50.5%</div></div>
+      </div>
+      <div class="card"><div class="cp">
+        <div class="rht" style="margin-bottom:3px">Escenarios</div>
+        <div style="font-size:13px;color:var(--t3);font-weight:500;margin-bottom:2px">Sobre tu inversion de 28.000</div>
+        <div class="scens">
+          <div class="scen"><div class="scl">Conserv.</div><div class="scv">9.800</div><div class="scroi">+35% ROI</div></div>
+          <div class="scen real"><div class="scl">Realista</div><div class="scv">14.150</div><div class="scroi">+50.5% ROI</div></div>
+          <div class="scen"><div class="scl">Optimista</div><div class="scv">18.500</div><div class="scroi">+66% ROI</div></div>
+        </div>
+      </div></div>
+      <div class="informe">
+        <div style="font-size:20px;flex-shrink:0">📧</div>
+        <div><div class="inf-title">Informe semanal automatico</div><div class="inf-txt">Cada viernes recibis un resumen con el avance de la semana, gastos y proximos pasos.</div></div>
+      </div>
+    </div>
+    <div id="it-mov" style="display:none">
+      <div class="kg">
+        <div class="kb"><div class="kl">Ingresos</div><div class="kv" style="color:var(--g)">33.000</div></div>
+        <div class="kb"><div class="kl">Egresos</div><div class="kv" style="color:var(--r)">16.750</div></div>
+      </div>
+      <div class="card">
+        <div class="cp" style="padding-bottom:0"><div class="rh"><div class="rht">Cuenta Zurgena 1</div><div class="rhs">Saldo: <span style="color:var(--g);font-weight:800">16.250</span></div></div></div>
+        <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>Fecha</th><th>Concepto</th><th>Importe</th></tr></thead><tbody>
+          <tr><td>31/03</td><td>Leroy Merlin materiales</td><td class="neg">-340</td></tr>
+          <tr><td>31/03</td><td>Electricidad Endesa</td><td class="neg">-850</td></tr>
+          <tr><td>28/03</td><td>Albanileria fase 2</td><td class="neg">-2.400</td></tr>
+          <tr><td>20/03</td><td>Tu aportacion</td><td class="pos">+5.000</td></tr>
+          <tr><td>15/03</td><td>Ceramicos banos</td><td class="neg">-1.240</td></tr>
+          <tr><td>01/03</td><td>Tu aportacion inicial</td><td class="pos">+28.000</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+    <div id="it-bit" style="display:none">
+      <div class="card"><div class="cp">
+        <div class="rht" style="margin-bottom:14px">Novedades del proyecto</div>
+        <div class="tl">
+          <div class="tli"><div class="tldot" style="background:var(--o)"></div><div class="tlw">31 MAR 2026 - INFORME SEMANAL</div><div class="tlt">Semana intensa en obra. Albanileria tabiques al 80%, revestimiento banos iniciado. Sin desvios de presupuesto.</div><div class="tlwho">Wallest Bot</div></div>
+          <div class="tli"><div class="tldot" style="background:var(--y)"></div><div class="tlw">28 MAR 2026 - VISITA DE OBRA</div><div class="tlt">Visita presencial. Todo va segun cronograma. Lopez confirma terminar fase 2 esta semana.</div><div class="tlwho">Patricio Favora</div></div>
+          <div class="tli" style="margin-bottom:0"><div class="tldot" style="background:var(--g)"></div><div class="tlw">10 MAR 2026 - HITO COMPLETADO</div><div class="tlt">Fontaneria y saneamiento finalizados al 100%. Instalacion electrica tambien completa.</div><div class="tlwho">Wallest</div></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+<script>
+function enterPortal(){document.getElementById('login-view').style.display='none';var p=document.getElementById('portal');p.style.display='flex';p.style.flexDirection='column';}
+function logout(){document.getElementById('portal').style.display='none';document.getElementById('login-view').style.display='flex';}
+function itab(name,el){['res','mov','bit'].forEach(function(t){var d=document.getElementById('it-'+t);if(d)d.style.display=t===name?'block':'none';});el.closest('.tabs').querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});el.classList.add('on');}
+</script>
+</body>
+</html>
