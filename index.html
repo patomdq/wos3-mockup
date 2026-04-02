@@ -44,15 +44,15 @@ html,body{height:100%;background:#0A0A0A;color:#FFFFFF;font-family:-apple-system
 .back-btn.show{display:flex}
 
 /* SCROLL */
-.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 16px 80px;-webkit-overflow-scrolling:touch}
+.scroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px 16px 86px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .scroll::-webkit-scrollbar{display:none}
 
 /* NAV */
-.nav{position:absolute;bottom:0;left:0;right:0;height:64px;background:var(--c1);border-top:1px solid var(--br);display:flex;align-items:center;padding:0 8px 6px;z-index:20}
-.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:6px;border-radius:12px;transition:background .15s}
+.nav{position:absolute;bottom:0;left:0;right:0;height:70px;background:var(--c1);border-top:1px solid var(--br);display:flex;align-items:center;padding:0 8px 6px;z-index:20}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:6px;border-radius:12px;transition:background .15s;min-height:56px}
 .ni:active{background:var(--c2)}
-.ni-i{font-size:22px;line-height:1}
-.ni-l{font-size:10px;font-weight:700;color:var(--t3);letter-spacing:.3px;text-transform:uppercase}
+.ni-i{font-size:26px;line-height:1}
+.ni-l{font-size:12px;font-weight:700;color:var(--t3);letter-spacing:.3px;text-transform:uppercase}
 .ni.on .ni-l{color:var(--o)}
 
 /* SCREENS */
@@ -125,8 +125,8 @@ html,body{height:100%;background:#0A0A0A;color:#FFFFFF;font-family:-apple-system
 .gsub{font-size:12px;color:var(--t3);margin-top:7px;font-weight:500}
 
 /* BOT */
-.botw{display:flex;flex-direction:column;height:calc(100vh - 54px - 64px)}
-.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}
+.botw{display:flex;flex-direction:column;height:calc(100vh - 54px - 70px)}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .msgs::-webkit-scrollbar{display:none}
 .dchip{text-align:center;margin:2px 0}
 .dchip span{display:inline-block;font-size:11px;font-weight:700;color:var(--t3);background:var(--c2);border:1px solid var(--br);padding:4px 12px;border-radius:20px;letter-spacing:.3px;text-transform:uppercase}
@@ -279,6 +279,22 @@ html,body{height:100%;background:#0A0A0A;color:#FFFFFF;font-family:-apple-system
 .icirc.now{background:var(--o2);color:var(--o);border-color:var(--o)}
 .isl{font-size:10px;color:var(--t3);text-align:center;max-width:42px;line-height:1.3;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
 
+/* CALC SHEET */
+.csheet-inp{width:100%;background:var(--c2);border:1.5px solid var(--br);border-radius:11px;padding:11px 13px;font-size:15px;color:var(--t1);outline:none;font-family:inherit;font-weight:600;transition:border-color .15s}
+.csheet-inp:focus{border-color:var(--o)}
+.csheet-lbl{font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:6px}
+
+/* DESKTOP SIDEBAR */
+@media (min-width:769px){
+  html,body{overflow:auto}
+  .app{flex-direction:row;max-width:1100px;height:100vh}
+  .nav{position:relative;bottom:auto;left:auto;right:auto;width:220px;height:100vh;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:20px 10px;border-top:none;border-right:1px solid var(--br);flex-shrink:0;gap:4px;order:-1}
+  .ni{flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 14px;border-radius:10px;min-height:auto;height:auto;flex:none}
+  .ni-l{font-size:14px;text-transform:none;letter-spacing:normal;font-weight:600}
+  .scroll{padding-bottom:16px}
+  .botw{height:calc(100vh - 54px)}
+}
+
 /* LOGIN */
 .lpage{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 22px;background:var(--bg)}
 .lwm{font-weight:900;font-size:52px;letter-spacing:-3px;color:var(--t1);margin-bottom:4px;line-height:1}
@@ -349,12 +365,6 @@ html,body{height:100%;background:#0A0A0A;color:#FFFFFF;font-family:-apple-system
 
     <!-- PROYECTOS -->
     <div class="sc" id="s-proj">
-      <div class="goal">
-        <div class="gtop"><span class="gtit">Objetivo Hasu · Dic 2027</span><span class="gpct">3.8%</span></div>
-        <div class="gamt">€ 38.400</div>
-        <div class="pb"><div class="pbf" style="width:3.8%;background:var(--o)"></div></div>
-        <div class="gsub">€961.600 restantes · 21 meses · €45.800/mes</div>
-      </div>
       <div class="card">
         <div class="cp" style="padding-bottom:0">
           <div class="rht" style="margin-bottom:2px">Pipeline</div>
@@ -515,16 +525,16 @@ html,body{height:100%;background:#0A0A0A;color:#FFFFFF;font-family:-apple-system
         <button style="padding:11px 16px;background:var(--o);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit">Buscar</button>
       </div>
       <div class="mtabs">
-        <div class="mtab on" onclick="mtab('test',this)">🗂 Testigos</div>
+        <div class="mtab on" onclick="mtab('test',this)">🗂 En radar</div>
         <div class="mtab" onclick="mtab('estudio',this)">📊 En estudio</div>
         <div class="mtab" onclick="mtab('scraper',this)">🔍 Scraper</div>
       </div>
       <div id="mt-test">
         <div style="font-size:13px;color:var(--t3);margin-bottom:11px;padding:11px 13px;background:var(--c2);border-radius:11px;line-height:1.5;font-weight:500;border:1px solid var(--br)">Inmuebles vistos o recibidos por WhatsApp. Sin análisis — guardados para no perder el dato.</div>
         <div class="rh"><div class="rht">Testigos (4)</div><div class="rha" onclick="qs('nuevo testigo')">+ Vía bot</div></div>
-        <div class="testigo"><div><div class="testp">€72.000</div><div class="testa">C/ Sol 3 · Huércal-Overa · 3 hab · 80m²</div><div style="font-size:12px;color:var(--t3);font-weight:500">Recibido 29/03 · API Martínez</div></div><div class="testbtn">→ Calcular</div></div>
-        <div class="testigo"><div><div class="testp">€55.000</div><div class="testa">Avda. España 14 · Vera · 2 hab · 65m²</div><div style="font-size:12px;color:var(--t3);font-weight:500">Recibido 27/03 · alerta Idealista</div></div><div class="testbtn">→ Calcular</div></div>
-        <div class="testigo"><div><div class="testp">€38.000</div><div class="testa">C/ Nueva 7 · Purchena · 2 hab · 60m²</div><div style="font-size:12px;color:var(--t3);font-weight:500">Recibido 25/03 · WhatsApp grupo</div></div><div class="testbtn">→ Calcular</div></div>
+        <div class="testigo"><div><div class="testp">€72.000</div><div class="testa">C/ Sol 3 · Huércal-Overa · 3 hab · 80m²</div><div style="font-size:12px;color:var(--t3);font-weight:500">Recibido 29/03 · API Martínez</div></div><div class="testbtn" onclick="openCalc(72000,'C/ Sol 3 · Huércal-Overa · 3 hab · 80m²')">→ Calcular</div></div>
+        <div class="testigo"><div><div class="testp">€55.000</div><div class="testa">Avda. España 14 · Vera · 2 hab · 65m²</div><div style="font-size:12px;color:var(--t3);font-weight:500">Recibido 27/03 · alerta Idealista</div></div><div class="testbtn" onclick="openCalc(55000,'Avda. España 14 · Vera · 2 hab · 65m²')">→ Calcular</div></div>
+        <div class="testigo"><div><div class="testp">€38.000</div><div class="testa">C/ Nueva 7 · Purchena · 2 hab · 60m²</div><div style="font-size:12px;color:var(--t3);font-weight:500">Recibido 25/03 · WhatsApp grupo</div></div><div class="testbtn" onclick="openCalc(38000,'C/ Nueva 7 · Purchena · 2 hab · 60m²')">→ Calcular</div></div>
         <div class="testigo" style="opacity:.4"><div><div class="testp">€120.000</div><div class="testa">C/ Mayor 2 · Mojácar · descartado</div><div style="font-size:12px;color:var(--t3);font-weight:500">Precio alto · 20/03</div></div><div class="testbtn" style="pointer-events:none">→ Calcular</div></div>
       </div>
       <div id="mt-estudio" style="display:none">
@@ -595,6 +605,28 @@ html,body{height:100%;background:#0A0A0A;color:#FFFFFF;font-family:-apple-system
     <div class="ni" id="nh" onclick="nav('hasu','nh')"><div class="ni-i">🏢</div><div class="ni-l">HASU</div></div>
   </div>
 
+</div>
+
+<!-- CALCULADORA BOTTOM SHEET -->
+<div id="calc-overlay" onclick="closeCalc()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:100;backdrop-filter:blur(4px)"></div>
+<div id="calc-sheet" style="display:none;position:fixed;bottom:0;left:50%;transform:translateX(-50%) translateY(100%);width:100%;max-width:430px;background:var(--c1);border-radius:20px 20px 0 0;border:1px solid var(--br);border-bottom:none;z-index:101;padding:20px 20px 36px;transition:transform .3s cubic-bezier(.32,0,.67,0)">
+  <div style="width:36px;height:4px;background:var(--c4);border-radius:2px;margin:0 auto 18px"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <div style="font-weight:800;font-size:17px;color:var(--t1)">Calculadora de ROI</div>
+    <div onclick="closeCalc()" style="width:30px;height:30px;border-radius:50%;background:var(--c3);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--t2)">✕</div>
+  </div>
+  <div id="calc-addr" style="font-size:12px;color:var(--t3);font-weight:600;margin-bottom:18px"></div>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:16px">
+    <div><label class="csheet-lbl">Precio compra</label><input id="ci-compra" class="csheet-inp" type="number" oninput="recalc()" onfocus="this.style.borderColor='var(--o)'" onblur="this.style.borderColor='var(--br)'"></div>
+    <div><label class="csheet-lbl">Reforma estimada</label><input id="ci-reforma" class="csheet-inp" type="number" value="15000" oninput="recalc()" onfocus="this.style.borderColor='var(--o)'" onblur="this.style.borderColor='var(--br)'"></div>
+    <div><label class="csheet-lbl">Precio venta objetivo</label><input id="ci-venta" class="csheet-inp" type="number" oninput="recalc()" onfocus="this.style.borderColor='var(--o)'" onblur="this.style.borderColor='var(--br)'"></div>
+    <div><label class="csheet-lbl">Gastos adicionales (%)</label><input id="ci-gastos" class="csheet-inp" type="number" value="10" oninput="recalc()" onfocus="this.style.borderColor='var(--o)'" onblur="this.style.borderColor='var(--br)'"></div>
+  </div>
+  <div id="calc-result" style="background:var(--c2);border-radius:13px;padding:14px 16px;border:1px solid var(--br);display:none">
+    <div style="display:flex;justify-content:space-between;padding:4px 0"><span style="font-size:13px;color:var(--t3);font-weight:500">Inversión total</span><span id="cr-inv" style="font-size:13px;font-weight:800;color:var(--t1);font-family:monospace"></span></div>
+    <div style="display:flex;justify-content:space-between;padding:4px 0;border-top:1px solid var(--br)"><span style="font-size:13px;color:var(--t3);font-weight:500">Beneficio est.</span><span id="cr-ben" style="font-size:13px;font-weight:800;font-family:monospace"></span></div>
+    <div style="display:flex;justify-content:space-between;padding:4px 0;border-top:1px solid var(--br)"><span style="font-size:13px;color:var(--t3);font-weight:500">ROI estimado</span><span id="cr-roi" style="font-size:16px;font-weight:900;color:var(--g)"></span></div>
+  </div>
 </div>
 
 <script>
@@ -719,6 +751,49 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();}
   });
 });
+
+function openCalc(price,addr){
+  document.getElementById('calc-addr').textContent=addr;
+  document.getElementById('ci-compra').value=price;
+  document.getElementById('ci-venta').value=Math.round(price*1.45);
+  document.getElementById('ci-reforma').value=15000;
+  document.getElementById('ci-gastos').value=10;
+  const overlay=document.getElementById('calc-overlay');
+  const sheet=document.getElementById('calc-sheet');
+  overlay.style.display='block';
+  sheet.style.display='block';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{sheet.style.transform='translateX(-50%) translateY(0)'}));
+  recalc();
+}
+
+function closeCalc(){
+  const sheet=document.getElementById('calc-sheet');
+  sheet.style.transform='translateX(-50%) translateY(100%)';
+  setTimeout(()=>{
+    document.getElementById('calc-overlay').style.display='none';
+    sheet.style.display='none';
+  },300);
+}
+
+function recalc(){
+  const compra=parseFloat(document.getElementById('ci-compra').value)||0;
+  const reforma=parseFloat(document.getElementById('ci-reforma').value)||0;
+  const venta=parseFloat(document.getElementById('ci-venta').value)||0;
+  const gastosPct=parseFloat(document.getElementById('ci-gastos').value)||0;
+  const res=document.getElementById('calc-result');
+  if(!compra||!venta){res.style.display='none';return;}
+  const gastosExtra=compra*gastosPct/100;
+  const inversion=compra+reforma+gastosExtra;
+  const beneficio=venta-inversion;
+  const roi=(beneficio/inversion*100).toFixed(1);
+  document.getElementById('cr-inv').textContent='€'+Math.round(inversion).toLocaleString('es-ES');
+  const benEl=document.getElementById('cr-ben');
+  benEl.textContent=(beneficio>=0?'+':'')+'€'+Math.abs(Math.round(beneficio)).toLocaleString('es-ES');
+  benEl.style.color=beneficio>=0?'var(--g)':'var(--r)';
+  document.getElementById('cr-roi').textContent=roi+'%';
+  document.getElementById('cr-roi').style.color=parseFloat(roi)>=15?'var(--g)':parseFloat(roi)>=0?'var(--y)':'var(--r)';
+  res.style.display='block';
+}
 </script>
 </body>
 </html>
